@@ -1,29 +1,121 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Subnet Calculator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
+
+<div class="container">
 
     <h1>Subnet Calculator</h1>
 
-    <form>
+    <p>
+        Calculate network information from an IPv4 address and CIDR subnet mask.
+    </p>
 
-        <label>IP:</label>
-        <input type="text">
+    <form action="/" method="POST">
 
-        <br><br>
+        <div class="input-group">
 
-        <label>Máscara:</label>
-        <input type="number">
+            <label for="ip">IPv4 Address</label><br>
 
-        <br><br>
+            <input
+                type="text"
+                id="ip"
+                name="ip"
+                placeholder="Example: 192.168.1.10"
+                value="{{ ip if ip else '' }}"
+                required>
 
-        <button type="submit">
-            Calcular
-        </button>
+        </div>
+
+        <br>
+
+        <div class="input-group">
+
+            <label for="mask">CIDR Mask</label><br>
+
+            <input
+                type="number"
+                id="mask"
+                name="mask"
+                min="0"
+                max="32"
+                placeholder="24"
+                value="{{ mask if mask else '' }}"
+                required>
+
+        </div>
+
+        <br>
+
+        <button type="submit">Calculate</button>
 
     </form>
+
+    {% if result %}
+
+    <hr>
+
+    <h2>Results</h2>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Network Address</th>
+            <td>{{ result.network }}</td>
+        </tr>
+
+        <tr>
+            <th>Broadcast Address</th>
+            <td>{{ result.broadcast }}</td>
+        </tr>
+
+        <tr>
+            <th>First Host</th>
+            <td>{{ result.first_host }}</td>
+        </tr>
+
+        <tr>
+            <th>Last Host</th>
+            <td>{{ result.last_host }}</td>
+        </tr>
+
+        <tr>
+            <th>Subnet Mask</th>
+            <td>{{ result.subnet_mask }}</td>
+        </tr>
+
+        <tr>
+            <th>Wildcard Mask</th>
+            <td>{{ result.wildcard }}</td>
+        </tr>
+
+        <tr>
+            <th>Total Hosts</th>
+            <td>{{ result.total_hosts }}</td>
+        </tr>
+
+        <tr>
+            <th>Usable Hosts</th>
+            <td>{{ result.usable_hosts }}</td>
+        </tr>
+
+        <tr>
+            <th>CIDR</th>
+            <td>/{{ result.cidr }}</td>
+        </tr>
+
+    </table>
+
+    {% endif %}
+
+</div>
 
 </body>
 </html>
